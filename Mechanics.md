@@ -430,7 +430,7 @@ Puts an Aura to a player. The aura casts a skill when the specified event(extend
 > Requires an entity targeter
 
 > [!TIP]
-> The skill casted onDeath will use the same metadata as the original skill with the only exception being that the trigger is the entity that died
+> The skill casted when the event is fired will use the same metadata as the original skill with the only exception being that the trigger is the entity that triggered the event
 
 > [!TIP]
 > This Mechanic applies an Aura and thus inherits all Mythic Aura's arguments. Using -1 as the duration makes the aura last forever.
