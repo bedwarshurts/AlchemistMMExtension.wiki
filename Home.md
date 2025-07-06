@@ -24,5 +24,4 @@ This wiki is supposed to give you a brief overview on what this plugin adds to M
 | ChestGUI | | | | |
 | CancelPlayerDeath | | | | |
 | OnSignal | | | | |
-| ForEach | | | | |
 | events:subscribe | | | | |
