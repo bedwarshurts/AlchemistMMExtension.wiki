@@ -139,7 +139,7 @@ Sets a world border for a player, the center of the border is the origin of this
 
 
 ## SlerpRotateMechanic
-This mechanic sends a packet mimicking a player opening a chest to the player's client, thus the chest appears to be open as if another player was opening it.
+Interpolates a display's rotation.
 
 > [!NOTE]
 > Requires no targeter but the **CASTER HAS TO BE A DISPLAY ENTITY**
@@ -180,3 +180,61 @@ This uses reflection in order to allow you to invoke java's StringBuilder method
 
 The example will place the text "!dlroWolleH" in the skill scoped <skill.var.greeting> variable
 
+
+## RingShapeMechanic
+Spawns particles in a way that they form a ring
+
+> [!NOTE]
+> Requires a location or entity targeter
+
+> [!TIP]
+> All arguments except "MatchRotation", "Particle" and "Skill" support Mythic Placeholders
+
+**Arguments**
+* particle - The particle type to spawn
+* radius - The radius of the ring
+* count - The amount of particles to spawn
+* dirMultiplier - What to multiply the direction of its axis with, each loop iteration
+* variance - The "randomness" of the particles
+* speed - The speed of the particles
+* skill - The mythic skill to cast at each particle location
+* interval - Each loop iteration spawns X particles, how long to wait between loops, in miliseconds
+* direction - The direction of the particles in each axis, split by "," ex: `dir=x,y,z`
+* audience - The audience of the mechanic, the players that are able to see the particles
+* dirOverride - Unlike direction which works differently for every single particle, this sets a direction for the entire ring, 3 arguments just like direction
+* rotation - The rotation of the ring, 3 arguments just like direction
+* rotMultiplier - What to multiply the rotation with each loop iteration, 3 arguments just like dir
+* density - how many particles to spawn each loop iteration
+* matchRotation - if the ring should match the caster's rotation, this turns the rotation argument into an offset
+
+**Example**
+
+`- ringshape{particle=END_ROD;radius=0.1 5;shift=0;variance=0.4;amount=3;speed=random(1.25, 1.25 + <skill.var.itr> / 15);interval=9;direction=1,1,1;
+        dirOverride=<skill.var.x>,<skill.var.y>,<skill.var.z>;rotation=<random.float.0to360>,<random.float.0to360>,<random.float.0to360>}`
+
+
+## SphereShapeMechanic
+Spawns particles in a way that they form a sphere
+
+> [!NOTE]
+> Requires a location or entity targeter
+
+> [!TIP]
+> All arguments except "Particle" and "Skill" support Mythic Placeholders
+
+**Arguments**
+* particle - The particle type to spawn
+* radius - The radius of the ring
+* count - The amount of particles to spawn
+* dirMultiplier - What to multiply the direction of its axis with, each loop iteration
+* variance - The "randomness" of the particles
+* speed - The speed of the particles
+* skill - The mythic skill to cast at each particle location
+* interval - Each loop iteration spawns X particles, how long to wait between loops, in miliseconds
+* direction - The direction of the particles in each axis, split by "," ex: `dir=x,y,z`
+* audience - The audience of the mechanic, the players that are able to see the particles
+* dirOverride - Unlike direction which works differently for every single particle, this sets a direction for the entire ring, 3 arguments just like direction
+
+**Example**
+
+`- sphereshape{particle=SQUID_INK;count=5;dirMultiplier=1.02;direction=<skill.var.d>,0.1,<skill.var.d>;speed=0.2;radius=0.25;variance=0.1;interval=1}`
