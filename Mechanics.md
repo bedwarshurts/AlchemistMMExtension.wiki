@@ -238,3 +238,144 @@ Spawns particles in a way that they form a sphere
 **Example**
 
 `- sphereshape{particle=SQUID_INK;count=5;dirMultiplier=1.02;direction=<skill.var.d>,0.1,<skill.var.d>;speed=0.2;radius=0.25;variance=0.1;interval=1}`
+
+
+## SetMMOCooldownMechanic
+Sets a player's MythicLib (MMOCore) skill on cooldown 
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+> [!TIP]
+> Supports Mythic Placeholders
+
+> [!WARNING]
+> Requires MMOCore and MythicLib
+
+**Arguments**
+* ability - The mythiclib internal name of the ability
+* cooldown - The cooldown in ticks
+
+**Example**
+
+`- setmmocooldown{ability=BLINK;cooldown=200}`
+
+
+## WhileLoopMechanic
+Loops through a skill sequence and executes it till the condition specified is no longer true
+
+> [!NOTE]
+> Requires no targeter
+
+> [!TIP]
+> The condition argument supports Mythic Placeholders, boolean and math expressions
+
+**Arguments**
+* condition - The condition to check for each loop iteration
+* skill - The skill to execute
+* interval - The delay between each loop in miliseconds
+* onStart - The skill to execute at the start of the loop
+* onEnd - The skill to execute when the loop ends
+
+**Example**
+
+`- while{condition=<target.var.y> > 50 || <target.var.y> < -50;skill=[ - msg{m="You are out of the arena bounds} @targetedtarget ];interval=1000;onEnd=[ - msg{m="You are back inside the arena" @targetedtarget} ]};
+
+
+## BreakMechanic
+Stops a while loop regardless of the condition result
+
+> [!NOTE]
+> Requires no targeter
+
+> [!CAUTION]
+> This only works inside a skill casted by the WhileLoopMechanic
+
+**Example**
+`- break`
+
+
+## ForEachMechanic
+Executes a skill for each target returned by a targeter.
+
+> [!NOTE]
+> Requires an entity or location targeeter
+
+**Arguments**
+* skill - The skill to execute
+* interval - The delay between each loop in miliseconds
+
+**Example**
+
+`- foreach{skill=[ - sphereshape ]} @pir{r=100}`
+
+
+## HotbarSnapshotMechanic
+Saves and replaces a player's hotbar for a duration
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+> [!TIP]
+> Mythic Items and MMOItems items are supported, you can also manipulate the meta of your own vanilla items:  
+> For a mythic item use: `mythic:item_name`  
+> For a MMOItems item use: `mmoitem:item_category:item_name`
+> For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]
+
+> [!CAUTION]
+> The player's hotbar is saved in base64 format in Mythic String variables. Thus upon server restart the hotbar will be restored from there.
+
+**Arguments**
+* items - The items to replace the hotbar with
+* duration - How long to wait before restoring the hotbar, in ticks
+
+**Example**
+
+`- hotbarsnapshot{items=mythic:someitem;duration=200}`
+
+
+## RestoreHotbarMechanic
+Restores a player's hotbar early despite the specified duration not having ended, this only works on players affected by HotbarSnapshotMechanic
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+**Example**
+
+`- restorehotbar`
+
+
+## RandomizeHotbarMechanic
+Randomizes a player's hotbar
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+**Example**
+
+`- randomizehotbar`
+
+
+## ChestGUIMechanic
+Creates and opens a chest gui for a player
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+> [!TIP]
+> Mythic Items and MMOItems items are supported, you can also manipulate the meta of your own vanilla items:  
+> For a mythic item use: `mythic:item_name`  
+> For a MMOItems item use: `mmoitem:item_category:item_name`
+> For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]
+
+> [!TIP]
+> All item lores and names support Adventure, PAPI and Mythic Variables
+
+**Arguments**
+* title - The title of the GUI
+* size - The size of the gui, must be a multiplicative of 9
+* contents - The contents of the gui
+
+**Example**
+
+`- chestgui{contents=mythic:someitem[slot=5];title=My Fav GUI;size=9}`
