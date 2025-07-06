@@ -379,3 +379,106 @@ Creates and opens a chest gui for a player
 **Example**
 
 `- chestgui{contents=mythic:someitem[slot=5];title=My Fav GUI;size=9}`
+
+
+## CancelPlayerDeathMechanic
+Puts an Aura to a player. The aura on death revives the player, sets his hp to the hp % defined in the argument and casts a mythic skill.
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+> [!TIP]
+> The skill casted onDeath will use the same metadata as the original skill with the only exception being that the trigger is the entity that died
+
+> [!TIP]
+> This Mechanic applies an Aura and thus inherits all Mythic Aura's arguments. Using -1 as the duration makes the aura last forever.
+
+**Arguments (in addition to Mythic Aura arguments):**
+* healthPercentage - The hp % to restore the entity at 
+* skill - The skill to cast on death
+
+**Example**
+
+`- cancelplayerdeath{skill=someskill;healthPercentage=100}`
+
+
+## OnSignalMechanic
+Puts an Aura to a player. The aura activated when the player entity receives a mythic signal that matches the one given in the argument.
+
+> [!NOTE]
+> Requires an entity targeter that returns a player
+
+> [!TIP]
+> The skill casted onSignal will use the same metadata as the original skill with the only exception being that the trigger is the entity that received the signal
+
+> [!TIP]
+> This Mechanic applies an Aura and thus inherits all Mythic Aura's arguments. Using -1 as the duration makes the aura last forever. 
+
+**Arguments (in addition to Mythic Aura arguments):**
+* signal - The signal to receive
+* skill - The skill to cast on death
+
+**Example**
+
+`- onsignal{skill=someskill;signal=ritofixgame}`
+
+
+## EventSubscribeMechanic
+Puts an Aura to a player. The aura casts a skill when the specified event(extends org.bukkit.event.Event) is called. This uses reflection and is only recommended for advanced users.
+
+> [!NOTE]
+> Requires an entity targeter
+
+> [!TIP]
+> The skill casted onDeath will use the same metadata as the original skill with the only exception being that the trigger is the entity that died
+
+> [!TIP]
+> This Mechanic applies an Aura and thus inherits all Mythic Aura's arguments. Using -1 as the duration makes the aura last forever.
+
+> [!TIP]
+> The skill scoped variable <skill.var.lastCallTime> returns the time in miliseconds that the event was last called.
+
+> [!TIP]
+> Using `- cancelevent` inside the skill casted when the event is fired will cancel the event as long as it provides the setCancelled method.
+
+> [!WARNING]
+> This uses reflection and although the reflection results are cached operations may be performance heavy
+
+
+**Arguments (in addition to Mythic Aura arguments):**
+* class - The full class name of the Event
+* skill - The skill to cast when the event is fired
+* priority - Bukkit's event priority, acceptable values are LOWEST LOW NORMAL HIGH HIGHEST MONITOR
+* triggerMethod - The method that returns the entity that triggered the event, this is required and different for each event
+* requirePlayer - boolean, If the event shouldnt be registered for non-player entities no matter what the targeter returns
+
+**Example**
+
+`events:subscribe{name=event2;class=org.bukkit.event.block.BlockBreakEvent;skill=TestSkill;trigger=getPlayer();duration=-1}`
+
+
+## InvokeMethodMechanic
+Invokes an event method, this can only be used inside the EventSubscribeMechanic mechanic. This uses reflection. This mechanic is only recommended for advanced users
+
+> [!NOTE]
+> Requires no targeter
+
+> [!WARNING]
+> Must be used inside a skill that gets casted using the EventSubscribeMechanic
+
+> [!TIP]
+> If the invoked method returns a value, its .toString will be placed inside the skill scoped <skill.var.fullMethodName> variable
+
+> [!TIP]
+> Nested calls are supported
+
+> [!WARNING]
+> This uses reflection and although the reflection results are cached operations may be performance heavy
+
+**Arguments (in addition to Mythic Aura arguments):**
+* methods - The methods to invoke
+
+**Example**
+
+`events:invokemethod{methods=getBlock().getBlockPower(),setDropItems(boolean.class false),getBlock().getType()}`  
+In the above example 2 variables will be made. First the <skill.var.getBlock().getBlockPower()> which will return the redstone power the block has and <skill.var.getBlock().getType()> which will return the type of the block. the method BlockBreakEvent#setDropItems returns void so nothing will be returned from there
