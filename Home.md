@@ -4,11 +4,11 @@ This wiki is supposed to give you a brief overview on what this plugin adds to M
 
 | Mechanics  | Conditions | Targeters | Placeholders | Triggers |
 | ------------- | ------------- | ------------- | ------------- | ------------- |
-| BookGUI  | IsInFaction | ConnectedBlocks | DistanceFromTargeter | onPreAttack |
-| Evaluate | IsTrigger | EntitiesByClassInRadius | RandomColor | onMmoSkillCast |
-| HideChat | OxygenLevel | EntityInSight  | TargetVelocity | onPlayerChangeSlot |
-| MirrorPlayerSkin | StringContains | GroundLevel | Ternary | |
-| OpenChest | IsYLevel | LocationPredictingTargeter | | |
+| BookGUI  | IsInFaction | ConnectedBlocks | CasterDistanceFromTargeter | onPreAttack |
+| Evaluate | IsTrigger | EntitiesByClassInRadius | TargetDistanceFromTargeter | onMmoSkillCast |
+| HideChat | OxygenLevel | EntityInSight  | RandomColor | onPlayerChangeSlot |
+| MirrorPlayerSkin | StringContains | GroundLevel | TargetVelocity | |
+| OpenChest | IsYLevel | LocationPredictingTargeter | Ternary | |
 | PrimtedTnT |  |  |  |  |
 | SetWorldBorder |  |  |  |  |
 | SlerpRotate | | | | |
