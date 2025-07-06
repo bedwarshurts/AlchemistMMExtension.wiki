@@ -178,3 +178,5 @@ This uses reflection in order to allow you to invoke java's StringBuilder method
 
 `- stringbuilder{string=Hello;var=greeting;action=append(java.lang.String World!),reverse()}`
 
+The example will place the text "!dlroWolleH" in the skill scoped <skill.var.greeting> variable
+
