@@ -2,7 +2,7 @@
 This mechanic allows you to open a BookGUI for a player.
 
 > [!NOTE]
-> Requires an entity targeter
+> Requires an entity targeter that returns a player
 
 > [!TIP]
 > Supports Mythic Placeholders, Adventure and PAPI
@@ -118,7 +118,7 @@ Spawns a PrimedTnT
 Sets a world border for a player, the center of the border is the origin of this skill
 
 > [!NOTE]
-> Requires an entity targeter
+> Requires an entity targeter that returns a player
 
 > [!TIP]
 > The arguments radius, time, damageAmount, damageBuffer, warningTicks, warningDistance support Mythic Placeholders
@@ -138,4 +138,43 @@ Sets a world border for a player, the center of the border is the origin of this
 `- setworldborder{r=5;coq=false;time=20}`
 
 
+## SlerpRotateMechanic
+This mechanic sends a packet mimicking a player opening a chest to the player's client, thus the chest appears to be open as if another player was opening it.
+
+> [!NOTE]
+> Requires no targeter but the **CASTER HAS TO BE A DISPLAY ENTITY**
+
+> [!TIP]
+> All arguments except "mode" support Mythic Placeholders
+
+**Arguments**
+* x - Rotation on the X axis in degrees
+* y - Rotation on the Y axis in degrees
+* z - Rotation on the Z axis in degrees
+* time - Time to complete the rotation, in ticks
+* loops - How many times to loop the rotation
+* mode - SET or ADD
+
+**Example**
+
+`- slerprotate{x=90;y=90;z=90;mode=add;ticks=200;loops=1}`
+
+
+## StringBuilderMechanic
+This uses reflection in order to allow you to invoke java's StringBuilder methods to manipulate mythic String variables, this is a mechanic for advanced users.
+
+> [!NOTE]
+> Requires no targeter
+
+> [!WARNING]
+> This uses reflection thus the operations may be performance heavy
+
+**Arguments**
+* string - Supports Mythic Variables, the String variable to manipulate
+* var - The variable to place the result of the operation 
+* action - The method(s) to invoke, split by "." This is an ordered operation.
+
+**Example**
+
+`- stringbuilder{string=Hello;var=greeting;action=append(java.lang.String World!),reverse()}
 
