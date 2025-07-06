@@ -320,7 +320,7 @@ Saves and replaces a player's hotbar for a duration
 > Mythic Items and MMOItems items are supported, you can also manipulate the meta of your own vanilla items:  
 > For a mythic item use: `mythic:item_name`  
 > For a MMOItems item use: `mmoitem:item_category:item_name`
-> For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]
+> For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]`
 
 > [!CAUTION]
 > The player's hotbar is saved in base64 format in Mythic String variables. Thus upon server restart the hotbar will be restored from there.
@@ -366,7 +366,7 @@ Creates and opens a chest gui for a player
 > Mythic Items and MMOItems items are supported, you can also manipulate the meta of your own vanilla items:  
 > For a mythic item use: `mythic:item_name`  
 > For a MMOItems item use: `mmoitem:item_category:item_name`
-> For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]
+> For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]`
 
 > [!TIP]
 > All item lores and names support Adventure, PAPI and Mythic Variables
