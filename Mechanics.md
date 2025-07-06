@@ -481,4 +481,4 @@ Invokes an event method, this can only be used inside the EventSubscribeMechanic
 **Example**
 
 `events:invokemethod{methods=getBlock().getBlockPower(),setDropItems(boolean.class false),getBlock().getType()}`  
-In the above example 2 variables will be made. First the <skill.var.getBlock().getBlockPower()> which will return the redstone power the block has and <skill.var.getBlock().getType()> which will return the type of the block. the method BlockBreakEvent#setDropItems returns void so nothing will be returned from there
+In the above example 2 variables will be made. First the <skill.var.getBlock().getBlockPower()> which will return the redstone power the block has and <skill.var.getBlock().getType()> which will return the type of the block. the method BlockBreakEvent#setDropItems returns void so nothing will be returned from there and thus no variable will be made
