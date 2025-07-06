@@ -319,7 +319,7 @@ Saves and replaces a player's hotbar for a duration
 > [!TIP]
 > Mythic Items and MMOItems items are supported, you can also manipulate the meta of your own vanilla items:  
 > For a mythic item use: `mythic:item_name`  
-> For a MMOItems item use: `mmoitem:item_category:item_name`
+> For a MMOItems item use: `mmoitem:item_category:item_name`  
 > For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]`
 
 > [!CAUTION]
@@ -365,7 +365,7 @@ Creates and opens a chest gui for a player
 > [!TIP]
 > Mythic Items and MMOItems items are supported, you can also manipulate the meta of your own vanilla items:  
 > For a mythic item use: `mythic:item_name`  
-> For a MMOItems item use: `mmoitem:item_category:item_name`
+> For a MMOItems item use: `mmoitem:item_category:item_name`  
 > For a vanilla item use: `material[name=item_name,lore=lore1\nlore2,item_model=namespace:key,enchants=fire_aspect:2|sharpness:5,skill=SomeMythicSkill]`
 
 > [!TIP]
