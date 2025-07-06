@@ -176,5 +176,5 @@ This uses reflection in order to allow you to invoke java's StringBuilder method
 
 **Example**
 
-`- stringbuilder{string=Hello;var=greeting;action=append(java.lang.String World!),reverse()}
+`- stringbuilder{string=Hello;var=greeting;action=append(java.lang.String World!),reverse()}`
 
