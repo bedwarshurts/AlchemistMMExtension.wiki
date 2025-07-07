@@ -84,6 +84,9 @@ This is similar to the newly added Mythic's @TPL with some extra options. Target
 > [!TIP]
 > This targeter uses raytrace to not target spots past walls that the players wouldnt be able to move at anyways
 
+> [!WARNING]
+> This requires the config option `Settings.TrackPlayerMovement` to be enabled
+
 **Arguments**
 * time - The prediction time, in ticks, supports mythic placeholders
 * y - The y offset
