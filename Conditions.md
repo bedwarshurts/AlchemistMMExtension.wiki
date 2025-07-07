@@ -80,7 +80,7 @@ Checks if the origin of the SkillMetadata is at a specific Y Level
 > This does not support Math
 
 **Arguments**
-* air - The time of air the entity has left, in ticks
+* y - The y level
 
 **Example**  
 
