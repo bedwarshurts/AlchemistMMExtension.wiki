@@ -12,7 +12,7 @@ Calculates the distance of the caster or target from any targeter. The distance 
 
 **Syntax**  
 If the targeter returns a single location: `<(caster|target).distanceFrom.(@targeter)>`  
-If the targeter returns multiple locations `<(caster|target).distanceFrom.(@targeter).(min|max)>`
+If the targeter returns multiple locations: `<(caster|target).distanceFrom.(@targeter).(min|max)>`
 
 **Example**
 
