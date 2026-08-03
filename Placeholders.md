@@ -42,9 +42,6 @@ Returns the velocity of the target
 > [!NOTE]
 > This is an entity placeholder
 
-> [!TIP]
-> This doesn't just return a random number between the 2 hex numbers. It returns a random color, for example `<random.color.54f702to02f760>` will always return a shade of green.
-
 > [!WARNING]
 > Requires the config option `Settings.TrackPlayerMovement` to be enabled.
 
